@@ -4,7 +4,6 @@ import com.css.challenge.client.Action;
 import com.css.challenge.client.Order;
 import java.time.Instant;
 import java.util.*;
-import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Kitchen {
     private final StorageUnit cooler = new Cooler();
@@ -34,7 +33,6 @@ public class Kitchen {
             return;
         }
 
-        // Try moving shelf orders to ideal storage
         for (OrderWrapper o : shelf.getAll()) {
             String moveTarget = mapTempToTarget(o.getTemp());
             StorageUnit moveStorage = getStorageByTarget(moveTarget);
@@ -51,7 +49,6 @@ public class Kitchen {
             }
         }
 
-        // Discard least fresh shelf order
         discardStrategy.update(shelf.getAll());
         OrderWrapper toDiscard = discardStrategy.select();
         if (toDiscard != null) {
